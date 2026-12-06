@@ -1,5 +1,7 @@
 # fact-check-skill
 
+[中文版](README.zh-CN.md)
+
 Check a claim against primary sources on the web, and give a verdict per
 claim with verbatim quotes. Built for AI assistants (Claude Code, Grok, and
 any agent that can read a `SKILL.md`).

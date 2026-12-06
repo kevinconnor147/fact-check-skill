@@ -21,6 +21,7 @@ import argparse
 import html as html_mod
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -145,6 +146,11 @@ def main():
              f"**Search query:** {query}", ""]
     try:
         results = ddg_search(query, num=args.num)
+        if not results:
+            # DuckDuckGo sometimes returns an empty page on a first hit;
+            # one retry after a short pause usually fixes it.
+            time.sleep(3)
+            results = ddg_search(query, num=args.num)
     except Exception as e:  # noqa: BLE001 - report, don't crash
         print(f"Search failed: {e}", file=sys.stderr)
         return 2
